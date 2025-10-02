@@ -1,48 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans:wght@400;500&display=swap');
 
-
-label {
-  display: block;
-  margin-top: 1rem;
-  font-weight: 600;
-  color: #555;
+.card {
+  background: linear-gradient(135deg, #68a8e7, #8babce); 
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.454);
+  color: #fff;
+  font-family: Montserrat;
 }
 
-input {
-  width: 100%;
-  padding: 0.8rem;
-  margin-top: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1rem;
+.title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-family: Montserrat;
+  color: #ac4040b5;
 }
 
-button {
-  margin-top: 2rem;
-  width: 100%;
-  padding: 0.8rem;
-  background-color: #117ae2;
-  color: #333;
+.input {
   border: none;
-  border-radius: 4px;
-  font-weight: bold;
-  cursor: pointer;
+  background-color: rgba(255,255,255,0.9); 
+  color: #333;
+  font-family:Montserrat;
 }
 
+.button {
+  background-color: #3082df;
+  color: #fff;
+  font-family:Montserrat;
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
 
-.error {
+.button:hover {
+  background-color: #0b53a0;
+  transform: translateY(-2px);
+}
+
+.errorMessage {
   margin-top: 1rem;
-  color: #c62828;
-  font-size: 0.9rem;
+  color: #ff0000;
+  background-color: #e9f2c1a9;
+  border-radius: 10px;
   text-align: center;
+  font-family:Montserrat;
 }
 
-.forgotPassword {
-  margin-top: 10px;
-  text-align: center;
+.inputIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.forgotPassword a {
-  color: #007bff;
-  text-decoration: none;
-  font-size: 0.9rem;
+.inputIcon .icon {
+  position: absolute;
+  left: 10px;
+  color: #3b638bd3;
+  font-size: 1.1rem;
 }
+
+.inputIcon input {
+  padding-left: 35px; 
+}
+

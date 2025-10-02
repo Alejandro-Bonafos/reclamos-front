@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans:wght@400;500&display=swap');
+
 .listaContenedor {
   display: flex;
   justify-content: center;
@@ -12,22 +14,47 @@
 
 .itemHover {
   display: flex;
-  background-color: #f8f8f9;
+  flex-direction: column;
   align-items: center;
-  white-space: nowrap;
-  min-width: 220px; /* Ajustá según el largo del texto */
-  padding: 0.3rem 0.7rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+  background: none;
+  border: none;     
   cursor: pointer;
-  font-weight: 300;
+  font-weight: 600;
+  font-family: 'Montserrat'
 }
 
-.itemHover:hover {
-  background-color: #ebebed;
-  transform: scale(1.02);
+.circulo {
+  width: 120px;
+  height: 120px;
+  border-radius: 30%;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
 }
 
-.icono {
-  margin-right: 8px;
-  vertical-align: middle;
+.circulo:hover {
+  transform: scale(1.3);
 }
+
+
+.microbasurales .circulo {
+  background-image: url('https://radio.unr.edu.ar/wp-content/uploads/2024/08/image-2.png');
+}
+
+.recoleccion .circulo {
+  background-image: url('https://radio.unr.edu.ar/wp-content/uploads/2025/04/p1hbgkcgr5pgu1iqojbs1d1t10487.jpg');
+}
+
+.ramas .circulo {
+  background-image: url('https://www.formosatuciudad.gob.ar/archivos/CORONAVIRUS/IMG-20220314-WA0135_222.jpg');
+}
+
+.otros .circulo {
+  background-image: url('https://www.bcra.gob.ar/Imagenes/BCRAyVos/PUSF_RECLAMO_GENERICO.jpg');
+}
+

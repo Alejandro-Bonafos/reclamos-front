@@ -1,14 +1,17 @@
+import { Link } from "react-router-dom";
 import styles from '../../../styles/Header.module.css';
-
-
+import Navbar from "./Nav";
 
 const Header = () => {
   return (
     <header id="hader" className={styles.header}>
+       <Navbar/>
       <div>
-        <section className={styles.heroBanner}>
-          <h1 className={styles.titulo}>Voz Ciudadana</h1>
-        </section>
+        <Link to="">
+          <section className={styles.heroBanner}>
+            
+          </section>
+        </Link>
       </div>
     </header>
   );

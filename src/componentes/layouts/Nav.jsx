@@ -1,91 +1,114 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import styles from '../../../styles/Nav.module.css';
-
-
+import styles from "../../../styles/Nav.module.css";
 
 function Navbar() {
-  const [sticky, setSticky] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
-
-  const [email, setEmail] = useState("usuario desconocido");
   const [nombre, setNombre] = useState("");
   const [apellido, setApellido] = useState("");
 
-
   useEffect(() => {
-  const storedNombre = localStorage.getItem("nombre");
-  const storedApellido = localStorage.getItem("apellido");
-  const storedEmail = localStorage.getItem("email");
+    const storedNombre = localStorage.getItem("nombre");
+    const storedApellido = localStorage.getItem("apellido");
 
-  if (storedNombre) setNombre(storedNombre);
-  if (storedApellido) setApellido(storedApellido);
-  if (storedEmail) setEmail(storedEmail);
-}, [location]);
-
-
-
-  useEffect(() => {
-    const header = document.querySelector("header");
-    const handleScroll = () => {
-      if (header) {
-        const headerHeight = header.offsetHeight;
-        setSticky(window.scrollY > headerHeight);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+    if (storedNombre) setNombre(storedNombre);
+    if (storedApellido) setApellido(storedApellido);
+  }, [location]);
 
   useEffect(() => {
     const loggedIn = localStorage.getItem("isLoggedIn") === "true";
     setIsLoggedIn(loggedIn);
   }, [location]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("vecino_id");
-    localStorage.removeItem("email");
-    localStorage.removeItem("nombre");
-    localStorage.removeItem("apellido");
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50); 
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
+  const handleLogout = () => {
+    localStorage.clear();
     navigate("/");
   };
 
   return (
-    <nav className={`${styles.navbar} ${sticky ? styles.fixed : ""}`}>
-      <ul className={styles.links}>
-        {!isLoggedIn ? (
-          <>
-            <li><Link to="/#home">Inicio</Link></li>
-            <li><Link to="/login">Ingreso</Link></li>
-            <li><Link to="/registro">Registro</Link></li>
-            <li><Link to="/#funciona">Cómo Funciona</Link></li>
-          </>
-        ) : (
-          <>
-            <li><Link to="/logueados">Inicio Logueados</Link></li>
-            <li><Link to="/nuevo-reclamo">Nuevo Reclamo</Link></li>
-            <li><Link to="/reclamos">Ver Reclamos</Link></li>
-          </>
-        )}
-      </ul>
+    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
+      <div className={styles.container}>
 
-      {isLoggedIn && (
-        <div className={styles.saludoContainer}>
-          <span className={styles.saludo}>¡Bienvenido, {nombre} {apellido}!</span>
-          <button onClick={handleLogout} className={styles.logout}>
-            Cerrar sesión
-          </button>
-        </div>
-      )}
-    </nav>
+        {/* Menú normal en desktop */}
+        <nav className={styles.navLinks}>
+          <ul>
+            {!isLoggedIn ? (
+              <>
+                <li><Link to="/#home">Inicio</Link></li>
+                <li><Link to="/login">Ingreso</Link></li>
+                <li><Link to="/registro">Registro</Link></li>
+                <li><Link to="/#funciona">Cómo Funciona</Link></li>
+              </>
+            ) : (
+              <>
+                <li><Link to="/logueados">Inicio Logueados</Link></li>
+                <li><Link to="/nuevo-reclamo">Nuevo Reclamo</Link></li>
+                <li><Link to="/reclamos">Ver Reclamos</Link></li>
+              </>
+            )}
+          </ul>
+        </nav>
+
+        <button
+          className={`${styles.menuButton} ${isOpen ? styles.open : ""}`}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+            {/* Menú lateral móvil */}
+<nav className={`${styles.sideMenu} ${isOpen ? styles.open : ""}`}>
+  <button 
+    className={styles.closeButton} 
+    onClick={() => setIsOpen(false)}
+  >
+    ✕
+  </button>
+
+  <ul>
+    {!isLoggedIn ? (
+      <>
+        <li><Link to="/#home" onClick={() => setIsOpen(false)}>Inicio</Link></li>
+        <li><Link to="/login" onClick={() => setIsOpen(false)}>Ingreso</Link></li>
+        <li><Link to="/registro" onClick={() => setIsOpen(false)}>Registro</Link></li>
+        <li><Link to="/#funciona" onClick={() => setIsOpen(false)}>Cómo Funciona</Link></li>
+      </>
+    ) : (
+      <>
+        <li><Link to="/logueados" onClick={() => setIsOpen(false)}>Inicio Logueados</Link></li>
+        <li><Link to="/nuevo-reclamo" onClick={() => setIsOpen(false)}>Nuevo Reclamo</Link></li>
+        <li><Link to="/reclamos" onClick={() => setIsOpen(false)}>Ver Reclamos</Link></li>
+      </>
+    )}
+  </ul>
+
+  {isLoggedIn && (
+    <div className={styles.saludoContainer}>
+      <span className={styles.saludo}>¡Bienvenido, {nombre} {apellido}!</span>
+      <button onClick={handleLogout} className={styles.logout}>
+        Cerrar sesión
+      </button>
+    </div>
+  )}
+</nav>
+
+    </header>
   );
 }
 
 export default Navbar;
-
